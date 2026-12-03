@@ -1,0 +1,109 @@
+
+
+USE WAREHOUSE COMPUTE_WH;
+USE DATABASE ECOMMERCE_DB;
+USE SCHEMA GOLD;
+
+-----------------------------------------------------
+-- 1. DIM_CUSTOMERS
+-----------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS DIM_CUSTOMERS (
+    CUSTOMER_ID STRING PRIMARY KEY,
+    CUSTOMER_UNIQUE_ID STRING,
+    CUSTOMER_CITY STRING,
+    CUSTOMER_STATE STRING
+);
+
+-----------------------------------------------------
+-- 2. DIM_PRODUCTS
+-----------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS DIM_PRODUCTS (
+    PRODUCT_ID STRING PRIMARY KEY,
+    PRODUCT_CATEGORY_NAME STRING,
+    PRODUCT_NAME_LENGTH INTEGER,
+    PRODUCT_DESCRIPTION_LENGTH INTEGER,
+    PRODUCT_PHOTOS_QTY INTEGER,
+    PRODUCT_WEIGHT_G INTEGER
+);
+
+-----------------------------------------------------
+-- 3. DIM_SELLERS
+-----------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS DIM_SELLERS (
+    SELLER_ID STRING PRIMARY KEY,
+    SELLER_CITY STRING,
+    SELLER_STATE STRING
+);
+
+-----------------------------------------------------
+-- 4. DIM_DATE
+-----------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS DIM_DATE (
+    ORDER_PURCHASE_DATE DATE PRIMARY KEY,
+    YEAR INTEGER,
+    QUARTER INTEGER,
+    MONTH INTEGER,
+    MONTH_NAME STRING,
+    WEEK INTEGER,
+    DAY INTEGER,
+    DAY_NAME STRING
+);
+
+-----------------------------------------------------
+-- 5. FACT_ORDERS
+-- ONE ROW PER ORDER ITEM
+-----------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS FACT_ORDERS (
+    ORDER_ID STRING,
+    CUSTOMER_ID STRING,
+    PRODUCT_ID STRING,
+    SELLER_ID STRING,
+    ORDER_STATUS STRING,
+    ORDER_PURCHASE_TIMESTAMP TIMESTAMP,
+    ORDER_APPROVED_AT TIMESTAMP,
+    SHIPPING_LIMIT_DATE TIMESTAMP,
+    ORDER_DELIVERED_CUSTOMER_DATE TIMESTAMP,
+    ORDER_ESTIMATED_DELIVERY_DATE DATE,
+    PRICE NUMBER(10,2),
+    FREIGHT_VALUE NUMBER(10,2)
+);
+
+-----------------------------------------------------
+-- 6. FACT_ORDERS_ORDER_LEVEL
+-- ONE ROW PER ORDER
+-----------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS FACT_ORDERS_ORDER_LEVEL (
+    ORDER_ID STRING,
+    CUSTOMER_ID STRING,
+    ORDER_STATUS STRING,
+    ORDER_PURCHASE_TIMESTAMP TIMESTAMP,
+    ORDER_APPROVED_AT TIMESTAMP,
+    ORDER_DELIVERED_CARRIER_DATE TIMESTAMP,
+    ORDER_DELIVERED_CUSTOMER_DATE TIMESTAMP,
+    ORDER_ESTIMATED_DELIVERY_DATE DATE,
+
+    ORDER_PAYMENT_TOTAL NUMBER(12,2),
+    PAYMENT_RECORD_COUNT NUMBER(10,0),
+
+    ORDER_ITEM_COUNT NUMBER(10,0),
+    ITEM_PRICE_TOTAL NUMBER(12,2),
+    FREIGHT_TOTAL NUMBER(12,2),
+
+    DISTINCT_PRODUCTS NUMBER(10,0),
+    DISTINCT_SELLERS NUMBER(10,0),
+
+    REVIEW_RECORD_COUNT NUMBER(10,0),
+    AVERAGE_REVIEW_SCORE FLOAT
+);
+
+-----------------------------------------------------
+-- VERIFY GOLD TABLES
+-----------------------------------------------------
+
+SHOW TABLES IN SCHEMA ECOMMERCE_DB.GOLD;
