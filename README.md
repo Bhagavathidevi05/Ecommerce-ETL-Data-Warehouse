@@ -89,3 +89,19 @@ Screenshots of the Snowflake tables and validation results are available in the 
 **Author:** Bhagavathi Devi
 
 **GitHub Repository:** https://github.com/Bhagavathidevi05/Ecommerce-ETL-Data-Warehouse
+
+---
+
+## Snowflake Implementation Evidence
+
+### 1. Bronze Layer
+![Bronze Layer Tables](docs/images/bronze_layer_tables.png)
+
+### 2. Silver Layer
+![Silver Layer Tables](docs/images/silver_layer_tables.png)
+
+### 3. Gold Layer
+![Gold Layer Tables](docs/images/gold_layer_tables.png)
+
+### 4. Gold Data Validation
+![Gold Data Validation](docs/images/gold_data_validation.png)
